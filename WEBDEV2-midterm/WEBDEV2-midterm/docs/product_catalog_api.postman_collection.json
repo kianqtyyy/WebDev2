@@ -1,0 +1,143 @@
+{
+  "info": {
+    "_postman_id": "midterm-product-catalog-kianqtyyy",
+    "name": "WEBDEV2 Midterm - Product Catalog API",
+    "description": "Postman collection covering happy paths and error paths (400, 404, 409) plus pagination and filtering.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "categoryId", "value": "1" },
+    { "key": "productId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Create Category (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Electronics\",\n  \"description\": \"Computers, peripherals, and accessories\"\n}"
+        },
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "2. Create Duplicate Category (409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Electronics\",\n  \"description\": \"Duplicate category test\"\n}"
+        },
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "3. List Categories (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "4. Create Product (201 Created, defaults to ACTIVE)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mechanical Keyboard\",\n  \"sku\": \"PROD-101\",\n  \"price\": 2499.00,\n  \"stockQuantity\": 15,\n  \"categoryId\": {{categoryId}}\n}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "5. Create Invalid Product (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A\",\n  \"sku\": \"bad_sku\",\n  \"price\": 0,\n  \"stockQuantity\": -3,\n  \"categoryId\": {{categoryId}}\n}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "6. Create Duplicate SKU Product (409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Duplicate SKU Item\",\n  \"sku\": \"PROD-101\",\n  \"price\": 500.00,\n  \"stockQuantity\": 5,\n  \"categoryId\": {{categoryId}}\n}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "7. Get Missing Product (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/99999"
+      }
+    },
+    {
+      "name": "8. Get Paginated Products (page=0, size=2, sort=name,asc)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products?page=0&size=2&sort=name,asc"
+      }
+    },
+    {
+      "name": "9. Filter Products by Category (categoryId)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products?categoryId={{categoryId}}"
+      }
+    },
+    {
+      "name": "10. Verify Max Page Size Cap (size=999 -> capped at 50)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products?size=999"
+      }
+    },
+    {
+      "name": "11. Update Product (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mechanical Keyboard Pro\",\n  \"sku\": \"PROD-101\",\n  \"price\": 2799.00,\n  \"stockQuantity\": 12,\n  \"status\": \"ACTIVE\",\n  \"categoryId\": {{categoryId}}\n}"
+        },
+        "url": "{{baseUrl}}/api/products/{{productId}}"
+      }
+    },
+    {
+      "name": "12. Delete Category with Existing Products (409 Conflict)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+      }
+    },
+    {
+      "name": "13. Delete Product (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/products/{{productId}}"
+      }
+    },
+    {
+      "name": "14. Delete Empty Category (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+      }
+    }
+  ]
+}
