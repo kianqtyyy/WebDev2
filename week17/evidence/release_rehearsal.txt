@@ -1,0 +1,52 @@
+=== WEEK 17 RELEASE BUILD & REHEARSAL ===
+JAR Artifact: C:\Users\Acer-Nitro\.gemini\antigravity\scratch\kian\WEBDEV2\target\tasktracker-0.0.1-SNAPSHOT.jar (59646743 bytes)
+
+=== 1. .\mvnw.cmd clean verify ===
+[INFO] Running com.example.tasktracker.AppointmentApiIntegrationTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.14 s -- in com.example.tasktracker.AppointmentApiIntegrationTests
+[INFO] Running com.example.tasktracker.MySqlTransactionIntegrationTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.167 s -- in com.example.tasktracker.MySqlTransactionIntegrationTests
+[INFO] Running com.example.tasktracker.PetIntegrationTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in com.example.tasktracker.PetIntegrationTests
+[INFO] Running com.example.tasktracker.RelationshipAndCapstoneTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in com.example.tasktracker.RelationshipAndCapstoneTests
+[INFO] Running com.example.tasktracker.SecurityIntegrationTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.453 s -- in com.example.tasktracker.SecurityIntegrationTests
+[INFO] Running com.example.tasktracker.ServiceBusinessRuleUnitTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.763 s -- in com.example.tasktracker.ServiceBusinessRuleUnitTests
+[INFO] Running com.example.tasktracker.TasktrackerApplicationTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.695 s -- in com.example.tasktracker.TasktrackerApplicationTests
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building jar: C:\Users\Acer-Nitro\.gemini\antigravity\scratch\kian\WEBDEV2\target\tasktracker-0.0.1-SNAPSHOT.jar
+[INFO] BUILD SUCCESS
+
+=== 2. Restricted DB Grants (vetclinic_app@localhost) ===
+GRANT USAGE ON *.* TO `vetclinic_app`@`localhost` GRANT SELECT, INSERT, UPDATE, DELETE ON `vetclinic_release_rehearsal`.* TO `vetclinic_app`@`localhost`
+
+=== 3. Scenario 1: Public Health Check (ddl-auto=validate, vetclinic_app) ===
+{"database":"UP","status":"UP"} HTTP_CODE=200
+
+=== 4. Scenario 2: Anonymous Denied (401) & Manager Login (200) ===
+Anonymous GET /api/appointments -> {"status":401,"message":"Authentication required","timestamp":"2026-12-09T23:10:54.537552900","errors":null} HTTP_CODE=401
+Manager POST /api/auth/login -> {"username":"clinic_manager","roles":["ROLE_MANAGER","FACTOR_PASSWORD"]} HTTP_CODE=200
+
+=== 5. Scenario 3: Authorized Atomic Booking POST /api/appointments/book (201) + View Check ===
+{"id":4,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-12-28","reason":"Release Rehearsal Wellness Exam","status":"SCHEDULED"} HTTP_CODE=201
+MySQL VIEW v_appointment_summary:
++----------------+----------+---------------+-----------------+------------------+---------------------+ | appointment_id | pet_name | owner_name    | vet_name        | appointment_date | vet_available_slots | +----------------+----------+---------------+-----------------+------------------+---------------------+ |              1 | Buddy    | Maria Santos  | Dr. Elena Ramos | 2026-11-20       |                   4 | |              2 | Mochi    | Carlo Mendoza | Dr. Marco Silva | 2026-11-21       |                   5 | |              3 | Bruno    | Liza Gomez    | Dr. Elena Ramos | 2026-11-22       |                   4 | |              4 | Buddy    | Maria Santos  | Dr. Elena Ramos | 2026-12-28       |                   4 | +----------------+----------+---------------+-----------------+------------------+---------------------+
+
+=== 6. Scenario 4: Reader Role Enforcement (GET 200 / POST with valid CSRF 403) ===
+Reader login -> {"username":"clinic_reader","roles":["ROLE_READER","FACTOR_PASSWORD"]} HTTP_CODE=200
+Reader POST /api/appointments -> {"status":403,"message":"Access denied: insufficient permissions or invalid CSRF token","timestamp":"2026-12-09T23:10:55.616776","errors":null} HTTP_CODE=403
+
+=== 7. Scenario 5: Pagination Cap (size=999 -> size=100) & Filter ===
+{"content":[{"id":1,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-11-20","reason":"Annual Vaccination","status":"SCHEDULED"},{"id":4,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-12-28","reason":"Release Rehearsal Wellness Exam","status":"SCHEDULED"}],"empty":false,"first":true,"last":true,"number":0,"numberOfElements":2,"pageable":{"offset":0,"pageNumber":0,"pageSize":100,"paged":true,"sort":{"empty":false,"sorted":true,"unsorted":false},"unpaged":false},"size":100,"sort":{"empty":false,"sorted":true,"unsorted":false},"totalElements":2,"totalPages":1} HTTP_CODE=200
+
+=== 8. Scenario 6: Duplicate Booking Conflict (409) & Rollback Check ===
+{"status":409,"message":"could not execute statement [Duplicate entry '1-2026-12-28' for key 'appointments.uk_pet_appointment_date'] [insert into appointments (appointment_date,pet_id,reason,status,vet_id) values (?,?,?,?,?)]; SQL [insert into appointments (appointment_date,pet_id,reason,status,vet_id) values (?,?,?,?,?)]; constraint [appointments.uk_pet_appointment_date]","timestamp":"2026-12-09T23:10:55.8781878","errors":null} HTTP_CODE=409
+MySQL after 409 rollback (slots stayed 4, visits stayed 1):
++----+-----------------+-----------------+ | id | full_name       | available_slots | +----+-----------------+-----------------+ |  1 | Dr. Elena Ramos |               4 | +----+-----------------+-----------------+ +----+-------+-------------+ | id | name  | visit_count | +----+-------+-------------+ |  1 | Buddy |           1 | +----+-------+-------------+
+
+=== 9. Persistence Across Packaged JAR Stop/Restart ===
+After JAR restart GET /api/appointments ->
+{"content":[{"id":1,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-11-20","reason":"Annual Vaccination","status":"SCHEDULED"},{"id":2,"petId":2,"petName":"Mochi","vetId":2,"vetName":"Dr. Marco Silva","appointmentDate":"2026-11-21","reason":"Dental Checkup","status":"CONFIRMED"},{"id":3,"petId":3,"petName":"Bruno","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-11-22","reason":"Skin Allergy Follow-up","status":"COMPLETED"},{"id":4,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-12-28","reason":"Release Rehearsal Wellness Exam","status":"SCHEDULED"}],"empty":false,"first":true,"last":true,"number":0,"numberOfElements":4,"pageable":{"offset":0,"pageNumber":0,"pageSize":20,"paged":true,"sort":{"empty":false,"sorted":true,"unsorted":false},"unpaged":false},"size":20,"sort":{"empty":false,"sorted":true,"unsorted":false},"totalElements":4,"totalPages":1} HTTP_CODE=200

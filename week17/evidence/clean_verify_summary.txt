@@ -1,0 +1,4574 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24809 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< com.example:tasktracker >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ tasktracker ---
+[INFO] Deleting C:\Users\Acer-Nitro\.gemini\antigravity\scratch\kian\WEBDEV2\target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ tasktracker ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 11 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ tasktracker ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 54 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ tasktracker ---
+[INFO] skip non existing resourceDirectory C:\Users\Acer-Nitro\.gemini\antigravity\scratch\kian\WEBDEV2\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ tasktracker ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ tasktracker ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.tasktracker.AppointmentApiIntegrationTests
+23:10:16.406 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.tasktracker.AppointmentApiIntegrationTests]: AppointmentApiIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:10:16.536 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.AppointmentApiIntegrationTests
+23:10:16.677 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.tasktracker.AppointmentApiIntegrationTests]: AppointmentApiIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:10:16.679 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.AppointmentApiIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-09T23:10:17.146+08:00  INFO 38420 --- [tasktracker] [           main] c.e.t.AppointmentApiIntegrationTests     : Starting AppointmentApiIntegrationTests using Java 17.0.21.1 with PID 38420 (started by Bri - V15 in C:\Users\Acer-Nitro\.gemini\antigravity\scratch\kian\WEBDEV2)
+2026-12-09T23:10:17.150+08:00  INFO 38420 --- [tasktracker] [           main] c.e.t.AppointmentApiIntegrationTests     : No active profile set, falling back to 1 default profile: "default"
+2026-12-09T23:10:18.212+08:00  INFO 38420 --- [tasktracker] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-09T23:10:18.330+08:00  INFO 38420 --- [tasktracker] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 10 JPA repository interfaces.
+2026-12-09T23:10:19.205+08:00  INFO 38420 --- [tasktracker] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-09T23:10:19.327+08:00  INFO 38420 --- [tasktracker] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-09T23:10:20.308+08:00  INFO 38420 --- [tasktracker] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-09T23:10:20.353+08:00  INFO 38420 --- [tasktracker] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-09T23:10:20.583+08:00  INFO 38420 --- [tasktracker] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6e8aea7e
+2026-12-09T23:10:20.587+08:00  INFO 38420 --- [tasktracker] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-09T23:10:20.689+08:00  INFO 38420 --- [tasktracker] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://127.0.0.1:3307/vetclinic_week17_test?useSSL=false&allowPublicKeyRetrieval=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: vetclinic_week17_test/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-09T23:10:22.097+08:00  INFO 38420 --- [tasktracker] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-09T23:10:22.183+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table app_users (
+        id bigint not null auto_increment,
+        created_at datetime(6),
+        email varchar(255) not null,
+        enabled bit not null,
+        password_hash varchar(120) not null,
+        role varchar(30) not null,
+        username varchar(50) not null,
+        profile_id bigint,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table app_users (
+        id bigint not null auto_increment,
+        created_at datetime(6),
+        email varchar(255) not null,
+        enabled bit not null,
+        password_hash varchar(120) not null,
+        role varchar(30) not null,
+        username varchar(50) not null,
+        profile_id bigint,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.202+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table appointments (
+        id bigint not null auto_increment,
+        appointment_date date not null,
+        reason varchar(255) not null,
+        status varchar(30) not null,
+        pet_id bigint not null,
+        vet_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table appointments (
+        id bigint not null auto_increment,
+        appointment_date date not null,
+        reason varchar(255) not null,
+        status varchar(30) not null,
+        pet_id bigint not null,
+        vet_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.218+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table courses (
+        id bigint not null auto_increment,
+        code varchar(255) not null,
+        title varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table courses (
+        id bigint not null auto_increment,
+        code varchar(255) not null,
+        title varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.233+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table departments (
+        id bigint not null auto_increment,
+        name varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table departments (
+        id bigint not null auto_increment,
+        name varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.249+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table employees (
+        id bigint not null auto_increment,
+        full_name varchar(255) not null,
+        role_title varchar(255) not null,
+        department_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table employees (
+        id bigint not null auto_increment,
+        full_name varchar(255) not null,
+        role_title varchar(255) not null,
+        department_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.263+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table enrollment (
+        id bigint not null auto_increment,
+        enrollment_date date not null,
+        grade varchar(10),
+        course_id bigint not null,
+        student_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table enrollment (
+        id bigint not null auto_increment,
+        enrollment_date date not null,
+        grade varchar(10),
+        course_id bigint not null,
+        student_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.277+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table owners (
+        id bigint not null auto_increment,
+        email varchar(120) not null,
+        full_name varchar(120) not null,
+        phone varchar(25),
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table owners (
+        id bigint not null auto_increment,
+        email varchar(120) not null,
+        full_name varchar(120) not null,
+        phone varchar(25),
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.288+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table pet (
+        id bigint not null auto_increment,
+        breed varchar(255),
+        microchip_number varchar(255) not null,
+        name varchar(255) not null,
+        species varchar(255) not null,
+        visit_count integer not null,
+        owner_id bigint,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table pet (
+        id bigint not null auto_increment,
+        breed varchar(255),
+        microchip_number varchar(255) not null,
+        name varchar(255) not null,
+        species varchar(255) not null,
+        visit_count integer not null,
+        owner_id bigint,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.300+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table students (
+        id bigint not null auto_increment,
+        name varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table students (
+        id bigint not null auto_increment,
+        name varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.315+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table user_profiles (
+        id bigint not null auto_increment,
+        bio varchar(255),
+        phone varchar(30),
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table user_profiles (
+        id bigint not null auto_increment,
+        bio varchar(255),
+        phone varchar(30),
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.327+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    create table veterinarians (
+        id bigint not null auto_increment,
+        available_slots integer not null,
+        full_name varchar(120) not null,
+        license_number varchar(30) not null,
+        specialization varchar(80) not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table veterinarians (
+        id bigint not null auto_increment,
+        available_slots integer not null,
+        full_name varchar(120) not null,
+        license_number varchar(30) not null,
+        specialization varchar(80) not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-12-09T23:10:22.341+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table app_users 
+       drop index UKspsnwr241e9k9c8p5xl4k45ih
+Hibernate: 
+    alter table app_users 
+       drop index UKspsnwr241e9k9c8p5xl4k45ih
+2026-12-09T23:10:22.387+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table app_users 
+       add constraint UKspsnwr241e9k9c8p5xl4k45ih unique (username)
+Hibernate: 
+    alter table app_users 
+       add constraint UKspsnwr241e9k9c8p5xl4k45ih unique (username)
+2026-12-09T23:10:22.397+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table app_users 
+       drop index UK9dtrh1ycfeyadde2eaf6qecx3
+Hibernate: 
+    alter table app_users 
+       drop index UK9dtrh1ycfeyadde2eaf6qecx3
+2026-12-09T23:10:22.399+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table app_users 
+       add constraint UK9dtrh1ycfeyadde2eaf6qecx3 unique (profile_id)
+Hibernate: 
+    alter table app_users 
+       add constraint UK9dtrh1ycfeyadde2eaf6qecx3 unique (profile_id)
+2026-12-09T23:10:22.408+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table appointments 
+       drop index uk_pet_appointment_date
+Hibernate: 
+    alter table appointments 
+       drop index uk_pet_appointment_date
+2026-12-09T23:10:22.410+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table appointments 
+       add constraint uk_pet_appointment_date unique (pet_id, appointment_date)
+Hibernate: 
+    alter table appointments 
+       add constraint uk_pet_appointment_date unique (pet_id, appointment_date)
+2026-12-09T23:10:22.419+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table courses 
+       drop index UK61og8rbqdd2y28rx2et5fdnxd
+Hibernate: 
+    alter table courses 
+       drop index UK61og8rbqdd2y28rx2et5fdnxd
+2026-12-09T23:10:22.420+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table courses 
+       add constraint UK61og8rbqdd2y28rx2et5fdnxd unique (code)
+Hibernate: 
+    alter table courses 
+       add constraint UK61og8rbqdd2y28rx2et5fdnxd unique (code)
+2026-12-09T23:10:22.428+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table departments 
+       drop index UKj6cwks7xecs5jov19ro8ge3qk
+Hibernate: 
+    alter table departments 
+       drop index UKj6cwks7xecs5jov19ro8ge3qk
+2026-12-09T23:10:22.430+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table departments 
+       add constraint UKj6cwks7xecs5jov19ro8ge3qk unique (name)
+Hibernate: 
+    alter table departments 
+       add constraint UKj6cwks7xecs5jov19ro8ge3qk unique (name)
+2026-12-09T23:10:22.437+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table enrollment 
+       drop index uk_student_course
+Hibernate: 
+    alter table enrollment 
+       drop index uk_student_course
+2026-12-09T23:10:22.440+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table enrollment 
+       add constraint uk_student_course unique (student_id, course_id)
+Hibernate: 
+    alter table enrollment 
+       add constraint uk_student_course unique (student_id, course_id)
+2026-12-09T23:10:22.447+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table owners 
+       drop index UKdw1w2xj1axp1le5oionrjfk7t
+Hibernate: 
+    alter table owners 
+       drop index UKdw1w2xj1axp1le5oionrjfk7t
+2026-12-09T23:10:22.449+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table owners 
+       add constraint UKdw1w2xj1axp1le5oionrjfk7t unique (email)
+Hibernate: 
+    alter table owners 
+       add constraint UKdw1w2xj1axp1le5oionrjfk7t unique (email)
+2026-12-09T23:10:22.457+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table pet 
+       drop index UKk92of6wx70ej50626uc0vvdm7
+Hibernate: 
+    alter table pet 
+       drop index UKk92of6wx70ej50626uc0vvdm7
+2026-12-09T23:10:22.459+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table pet 
+       add constraint UKk92of6wx70ej50626uc0vvdm7 unique (microchip_number)
+Hibernate: 
+    alter table pet 
+       add constraint UKk92of6wx70ej50626uc0vvdm7 unique (microchip_number)
+2026-12-09T23:10:22.468+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table veterinarians 
+       drop index UKgytfdgjl0ugcl9ecjocnld6tw
+Hibernate: 
+    alter table veterinarians 
+       drop index UKgytfdgjl0ugcl9ecjocnld6tw
+2026-12-09T23:10:22.470+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table veterinarians 
+       add constraint UKgytfdgjl0ugcl9ecjocnld6tw unique (license_number)
+Hibernate: 
+    alter table veterinarians 
+       add constraint UKgytfdgjl0ugcl9ecjocnld6tw unique (license_number)
+2026-12-09T23:10:22.480+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table app_users 
+       add constraint FKo1kql8vvvrhi5uo6celch79il 
+       foreign key (profile_id) 
+       references user_profiles (id)
+Hibernate: 
+    alter table app_users 
+       add constraint FKo1kql8vvvrhi5uo6celch79il 
+       foreign key (profile_id) 
+       references user_profiles (id)
+2026-12-09T23:10:22.523+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table appointments 
+       add constraint FKa6i0bg8jtt8bhrdpad8ubucbr 
+       foreign key (pet_id) 
+       references pet (id)
+Hibernate: 
+    alter table appointments 
+       add constraint FKa6i0bg8jtt8bhrdpad8ubucbr 
+       foreign key (pet_id) 
+       references pet (id)
+2026-12-09T23:10:22.560+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table appointments 
+       add constraint FKeq78auyadvwsxqnjspy84o91s 
+       foreign key (vet_id) 
+       references veterinarians (id)
+Hibernate: 
+    alter table appointments 
+       add constraint FKeq78auyadvwsxqnjspy84o91s 
+       foreign key (vet_id) 
+       references veterinarians (id)
+2026-12-09T23:10:22.604+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table employees 
+       add constraint FKgy4qe3dnqrm3ktd76sxp7n4c2 
+       foreign key (department_id) 
+       references departments (id)
+Hibernate: 
+    alter table employees 
+       add constraint FKgy4qe3dnqrm3ktd76sxp7n4c2 
+       foreign key (department_id) 
+       references departments (id)
+2026-12-09T23:10:22.644+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table enrollment 
+       add constraint FK7ofybdo2o0ngc4de3uvx4dxqv 
+       foreign key (course_id) 
+       references courses (id)
+Hibernate: 
+    alter table enrollment 
+       add constraint FK7ofybdo2o0ngc4de3uvx4dxqv 
+       foreign key (course_id) 
+       references courses (id)
+2026-12-09T23:10:22.685+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table enrollment 
+       add constraint FKowhsvsa3u070c23mmqdp5mqpy 
+       foreign key (student_id) 
+       references students (id)
+Hibernate: 
+    alter table enrollment 
+       add constraint FKowhsvsa3u070c23mmqdp5mqpy 
+       foreign key (student_id) 
+       references students (id)
+2026-12-09T23:10:22.727+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    alter table pet 
+       add constraint FKjjta8917e0444gmyva96vq7xo 
+       foreign key (owner_id) 
+       references owners (id)
+Hibernate: 
+    alter table pet 
+       add constraint FKjjta8917e0444gmyva96vq7xo 
+       foreign key (owner_id) 
+       references owners (id)
+2026-12-09T23:10:22.771+08:00  INFO 38420 --- [tasktracker] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T23:10:22.962+08:00  INFO 38420 --- [tasktracker] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-09T23:10:24.437+08:00  INFO 38420 --- [tasktracker] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name clinicUserDetailsService
+2026-12-09T23:10:25.109+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-09T23:10:25.913+08:00  INFO 38420 --- [tasktracker] [           main] c.e.t.AppointmentApiIntegrationTests     : Started AppointmentApiIntegrationTests in 9.143 seconds (process running for 10.631)
+2026-12-09T23:10:26.120+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+2026-12-09T23:10:26.273+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        app_users
+        (created_at, email, enabled, password_hash, profile_id, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        app_users
+        (created_at, email, enabled, password_hash, profile_id, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:26.308+08:00  INFO 38420 --- [tasktracker] [           main] c.e.tasktracker.runner.PetDataSeeder     : Provisioned local security account: username=clinic_manager, role=ROLE_MANAGER
+2026-12-09T23:10:26.309+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+2026-12-09T23:10:26.382+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        app_users
+        (created_at, email, enabled, password_hash, profile_id, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        app_users
+        (created_at, email, enabled, password_hash, profile_id, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:26.385+08:00  INFO 38420 --- [tasktracker] [           main] c.e.tasktracker.runner.PetDataSeeder     : Provisioned local security account: username=clinic_reader, role=ROLE_READER
+2026-12-09T23:10:26.422+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        owners o1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        owners o1_0
+2026-12-09T23:10:26.429+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        pet p1_0
+2026-12-09T23:10:26.448+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:26.454+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:26.458+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:26.461+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:26.464+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:26.468+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:26.487+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        owners o1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        owners o1_0
+2026-12-09T23:10:26.491+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        pet p1_0
+2026-12-09T23:10:26.493+08:00  INFO 38420 --- [tasktracker] [           main] c.e.tasktracker.runner.PetDataSeeder     : Seeded clinic owners and pets: owners=3, pets=3
+2026-12-09T23:10:26.497+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:26.502+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        veterinarians
+        (available_slots, full_name, license_number, specialization) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        veterinarians
+        (available_slots, full_name, license_number, specialization) 
+    values
+        (?, ?, ?, ?)
+2026-12-09T23:10:26.505+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        veterinarians
+        (available_slots, full_name, license_number, specialization) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        veterinarians
+        (available_slots, full_name, license_number, specialization) 
+    values
+        (?, ?, ?, ?)
+2026-12-09T23:10:26.507+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        veterinarians
+        (available_slots, full_name, license_number, specialization) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        veterinarians
+        (available_slots, full_name, license_number, specialization) 
+    values
+        (?, ?, ?, ?)
+2026-12-09T23:10:26.512+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:26.514+08:00  INFO 38420 --- [tasktracker] [           main] c.e.tasktracker.runner.PetDataSeeder     : Seeded clinic veterinarians: count=3
+2026-12-09T23:10:26.517+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        appointments a1_0
+2026-12-09T23:10:26.548+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+2026-12-09T23:10:26.565+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:26.571+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:26.575+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:26.578+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:26.583+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        appointments a1_0
+2026-12-09T23:10:26.587+08:00  INFO 38420 --- [tasktracker] [           main] c.e.tasktracker.runner.PetDataSeeder     : Seeded clinic appointments: count=3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-09T23:10:27.115+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:27.115+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:27.118+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-09T23:10:27.122+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+2026-12-09T23:10:27.134+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+2026-12-09T23:10:27.138+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+2026-12-09T23:10:27.139+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+2026-12-09T23:10:27.147+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+2026-12-09T23:10:27.153+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+2026-12-09T23:10:27.157+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:27.163+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:27.323+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    order by
+        a1_0.id 
+    limit
+        ?, ?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    order by
+        a1_0.id 
+    limit
+        ?, ?
+2026-12-09T23:10:27.411+08:00  WARN 38420 --- [tasktracker] [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-12-09T23:10:27.626+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+    limit
+        ?
+Hibernate: 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+    limit
+        ?
+2026-12-09T23:10:27.635+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:27.638+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:27.641+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:27.663+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+    limit
+        ?
+Hibernate: 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+    limit
+        ?
+2026-12-09T23:10:27.665+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:27.668+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:27.670+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:27.679+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+    limit
+        ?
+Hibernate: 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+    limit
+        ?
+2026-12-09T23:10:27.703+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    order by
+        a1_0.id 
+    limit
+        ?, ?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    order by
+        a1_0.id 
+    limit
+        ?, ?
+2026-12-09T23:10:27.710+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(a1_0.id) 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        count(a1_0.id) 
+    from
+        appointments a1_0
+2026-12-09T23:10:27.744+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        upper(a1_0.status)=upper(?) 
+    order by
+        a1_0.id 
+    limit
+        ?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        upper(a1_0.status)=upper(?) 
+    order by
+        a1_0.id 
+    limit
+        ?
+2026-12-09T23:10:27.759+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    order by
+        a1_0.id 
+    limit
+        ?, ?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    order by
+        a1_0.id 
+    limit
+        ?, ?
+2026-12-09T23:10:27.790+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        a1_0.id=?
+2026-12-09T23:10:27.801+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+        and a1_0.id<>? 
+    limit
+        ?
+Hibernate: 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+        and a1_0.id<>? 
+    limit
+        ?
+2026-12-09T23:10:27.806+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:27.820+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        appointments 
+    set
+        appointment_date=?,
+        pet_id=?,
+        reason=?,
+        status=?,
+        vet_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        appointments 
+    set
+        appointment_date=?,
+        pet_id=?,
+        reason=?,
+        status=?,
+        vet_id=? 
+    where
+        id=?
+2026-12-09T23:10:27.832+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        a1_0.id=?
+2026-12-09T23:10:27.837+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        appointments 
+    set
+        appointment_date=?,
+        pet_id=?,
+        reason=?,
+        status=?,
+        vet_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        appointments 
+    set
+        appointment_date=?,
+        pet_id=?,
+        reason=?,
+        status=?,
+        vet_id=? 
+    where
+        id=?
+2026-12-09T23:10:27.849+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        appointments a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        appointments a1_0 
+    where
+        a1_0.id=?
+2026-12-09T23:10:27.852+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0 
+    where
+        a1_0.id=?
+2026-12-09T23:10:27.856+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+2026-12-09T23:10:27.863+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        appointments a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        appointments a1_0 
+    where
+        a1_0.id=?
+2026-12-09T23:10:27.898+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:27.898+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:27.901+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-09T23:10:27.903+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+2026-12-09T23:10:27.906+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+2026-12-09T23:10:27.954+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        a1_0.id=?
+2026-12-09T23:10:27.967+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:27.967+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:27.969+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T23:10:27.971+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+2026-12-09T23:10:27.989+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:27.989+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:27.990+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T23:10:27.993+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+2026-12-09T23:10:28.030+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:28.043+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:28.043+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:28.045+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T23:10:28.048+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+2026-12-09T23:10:28.070+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        o1_0.id 
+    from
+        owners o1_0 
+    where
+        upper(o1_0.email)=upper(?) 
+    limit
+        ?
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        owners o1_0 
+    where
+        upper(o1_0.email)=upper(?) 
+    limit
+        ?
+2026-12-09T23:10:28.072+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:28.083+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        o1_0.id,
+        o1_0.email,
+        o1_0.full_name,
+        o1_0.phone 
+    from
+        owners o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.email,
+        o1_0.full_name,
+        o1_0.phone 
+    from
+        owners o1_0 
+    where
+        o1_0.id=?
+2026-12-09T23:10:28.089+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        o1_0.id 
+    from
+        owners o1_0 
+    where
+        upper(o1_0.email)=upper(?) 
+        and o1_0.id<>? 
+    limit
+        ?
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        owners o1_0 
+    where
+        upper(o1_0.email)=upper(?) 
+        and o1_0.id<>? 
+    limit
+        ?
+2026-12-09T23:10:28.093+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        owners 
+    set
+        email=?,
+        full_name=?,
+        phone=? 
+    where
+        id=?
+Hibernate: 
+    update
+        owners 
+    set
+        email=?,
+        full_name=?,
+        phone=? 
+    where
+        id=?
+2026-12-09T23:10:28.104+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        owners o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        owners o1_0 
+    where
+        o1_0.id=?
+2026-12-09T23:10:28.109+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id 
+    from
+        pet p1_0 
+    where
+        p1_0.owner_id=? 
+    limit
+        ?
+Hibernate: 
+    select
+        p1_0.id 
+    from
+        pet p1_0 
+    where
+        p1_0.owner_id=? 
+    limit
+        ?
+2026-12-09T23:10:28.110+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        o1_0.id,
+        o1_0.email,
+        o1_0.full_name,
+        o1_0.phone 
+    from
+        owners o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.email,
+        o1_0.full_name,
+        o1_0.phone 
+    from
+        owners o1_0 
+    where
+        o1_0.id=?
+2026-12-09T23:10:28.116+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.owner_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.owner_id=?
+Hibernate: 
+    select
+        p1_0.owner_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.owner_id=?
+2026-12-09T23:10:28.122+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        owners 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        owners 
+    where
+        id=?
+2026-12-09T23:10:28.128+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        o1_0.id,
+        o1_0.email,
+        o1_0.full_name,
+        o1_0.phone 
+    from
+        owners o1_0
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.email,
+        o1_0.full_name,
+        o1_0.phone 
+    from
+        owners o1_0
+2026-12-09T23:10:28.133+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id 
+    from
+        pet p1_0 
+    where
+        p1_0.owner_id=? 
+    limit
+        ?
+Hibernate: 
+    select
+        p1_0.id 
+    from
+        pet p1_0 
+    where
+        p1_0.owner_id=? 
+    limit
+        ?
+2026-12-09T23:10:28.138+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        owners o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        owners o1_0 
+    where
+        o1_0.id=?
+2026-12-09T23:10:28.141+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id 
+    from
+        pet p1_0 
+    where
+        p1_0.owner_id=? 
+    limit
+        ?
+Hibernate: 
+    select
+        p1_0.id 
+    from
+        pet p1_0 
+    where
+        p1_0.owner_id=? 
+    limit
+        ?
+2026-12-09T23:10:28.152+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:28.152+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:28.155+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-09T23:10:28.158+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+2026-12-09T23:10:28.162+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+2026-12-09T23:10:28.168+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:28.187+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+2026-12-09T23:10:28.191+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.194+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+Hibernate: 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+2026-12-09T23:10:28.197+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+Hibernate: 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+2026-12-09T23:10:28.200+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:28.207+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:28.211+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.227+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+2026-12-09T23:10:28.229+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.233+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+Hibernate: 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+2026-12-09T23:10:28.235+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+Hibernate: 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+2026-12-09T23:10:28.238+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:28.243+08:00  WARN 38420 --- [tasktracker] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T23:10:28.243+08:00  WARN 38420 --- [tasktracker] [           main] org.hibernate.orm.jdbc.error             : Duplicate entry '1-2026-12-28' for key 'appointments.uk_pet_appointment_date'
+2026-12-09T23:10:28.259+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:28.263+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.14 s -- in com.example.tasktracker.AppointmentApiIntegrationTests
+[INFO] Running com.example.tasktracker.MySqlTransactionIntegrationTests
+2026-12-09T23:10:28.281+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.MySqlTransactionIntegrationTests]: MySqlTransactionIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:28.284+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.MySqlTransactionIntegrationTests
+2026-12-09T23:10:28.285+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.MySqlTransactionIntegrationTests]: MySqlTransactionIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:28.287+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.MySqlTransactionIntegrationTests
+2026-12-09T23:10:28.302+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+2026-12-09T23:10:28.305+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+2026-12-09T23:10:28.314+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+2026-12-09T23:10:28.322+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:28.328+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+2026-12-09T23:10:28.332+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.335+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+Hibernate: 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+2026-12-09T23:10:28.338+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+Hibernate: 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+2026-12-09T23:10:28.341+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:28.349+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:28.353+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.357+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0 
+    where
+        a1_0.id=?
+2026-12-09T23:10:28.372+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        appointments a1_0
+2026-12-09T23:10:28.375+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        appointments 
+    where
+        id=?
+2026-12-09T23:10:28.381+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+2026-12-09T23:10:28.387+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:28.391+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+2026-12-09T23:10:28.393+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.397+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+Hibernate: 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+2026-12-09T23:10:28.398+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+Hibernate: 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+2026-12-09T23:10:28.401+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:28.405+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:28.410+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.413+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        appointments a1_0
+2026-12-09T23:10:28.420+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=? 
+    for
+        updateof v1_0
+2026-12-09T23:10:28.421+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.424+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+Hibernate: 
+    update
+        veterinarians 
+    set
+        available_slots=?,
+        full_name=?,
+        license_number=?,
+        specialization=? 
+    where
+        id=?
+2026-12-09T23:10:28.427+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+Hibernate: 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+2026-12-09T23:10:28.429+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:28.430+08:00  WARN 38420 --- [tasktracker] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T23:10:28.431+08:00  WARN 38420 --- [tasktracker] [           main] org.hibernate.orm.jdbc.error             : Duplicate entry '1-2026-12-24' for key 'appointments.uk_pet_appointment_date'
+2026-12-09T23:10:28.433+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:28.437+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.441+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        appointments a1_0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.167 s -- in com.example.tasktracker.MySqlTransactionIntegrationTests
+[INFO] Running com.example.tasktracker.PetIntegrationTests
+2026-12-09T23:10:28.451+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.PetIntegrationTests]: PetIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:28.453+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.PetIntegrationTests
+2026-12-09T23:10:28.454+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.PetIntegrationTests]: PetIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:28.457+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.PetIntegrationTests
+2026-12-09T23:10:28.464+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:28.465+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:28.467+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T23:10:28.474+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+2026-12-09T23:10:28.499+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:28.506+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.514+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.521+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.pet_id,
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        pet p1_0 
+    left join
+        appointments a1_0 
+            on p1_0.id=a1_0.pet_id 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.pet_id,
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id 
+    from
+        pet p1_0 
+    left join
+        appointments a1_0 
+            on p1_0.id=a1_0.pet_id 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.525+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+Hibernate: 
+    update
+        pet 
+    set
+        breed=?,
+        microchip_number=?,
+        name=?,
+        owner_id=?,
+        species=?,
+        visit_count=? 
+    where
+        id=?
+2026-12-09T23:10:28.534+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.536+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.538+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        pet 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        pet 
+    where
+        id=?
+2026-12-09T23:10:28.543+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:28.553+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:28.553+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:28.554+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T23:10:28.562+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        upper(p1_0.species)=upper(?)
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        upper(p1_0.species)=upper(?)
+2026-12-09T23:10:28.588+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        upper(p1_0.name) like upper(?) escape '\\'
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        upper(p1_0.name) like upper(?) escape '\\'
+2026-12-09T23:10:28.595+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        distinct p1_0.species 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        distinct p1_0.species 
+    from
+        pet p1_0
+2026-12-09T23:10:28.604+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:28.605+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:28.606+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T23:10:28.609+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        pet p1_0
+2026-12-09T23:10:28.618+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:28.621+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:28.622+08:00  WARN 38420 --- [tasktracker] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T23:10:28.622+08:00  WARN 38420 --- [tasktracker] [           main] org.hibernate.orm.jdbc.error             : Duplicate entry 'MC-ROLLBACK-1' for key 'pet.UKk92of6wx70ej50626uc0vvdm7'
+2026-12-09T23:10:28.631+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        pet p1_0
+2026-12-09T23:10:28.636+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        upper(p1_0.name) like upper(?) escape '\\'
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        upper(p1_0.name) like upper(?) escape '\\'
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in com.example.tasktracker.PetIntegrationTests
+[INFO] Running com.example.tasktracker.RelationshipAndCapstoneTests
+2026-12-09T23:10:28.645+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.RelationshipAndCapstoneTests]: RelationshipAndCapstoneTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:28.647+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.RelationshipAndCapstoneTests
+2026-12-09T23:10:28.649+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.RelationshipAndCapstoneTests]: RelationshipAndCapstoneTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:28.651+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.RelationshipAndCapstoneTests
+2026-12-09T23:10:28.660+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        departments
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        departments
+        (name) 
+    values
+        (?)
+2026-12-09T23:10:28.664+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:28.665+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:28.672+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        d1_0.id,
+        d1_0.name 
+    from
+        departments d1_0 
+    where
+        d1_0.id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.name 
+    from
+        departments d1_0 
+    where
+        d1_0.id=?
+2026-12-09T23:10:28.674+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        e1_0.department_id,
+        e1_0.id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.department_id=?
+Hibernate: 
+    select
+        e1_0.department_id,
+        e1_0.id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.department_id=?
+2026-12-09T23:10:28.683+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        employees 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        employees 
+    where
+        id=?
+2026-12-09T23:10:28.687+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        e1_0.id,
+        e1_0.department_id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.id=?
+Hibernate: 
+    select
+        e1_0.id,
+        e1_0.department_id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.id=?
+2026-12-09T23:10:28.691+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        students
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        students
+        (name) 
+    values
+        (?)
+2026-12-09T23:10:28.697+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        courses
+        (code, title) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        courses
+        (code, title) 
+    values
+        (?, ?)
+2026-12-09T23:10:28.703+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        enrollment
+        (course_id, enrollment_date, grade, student_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        enrollment
+        (course_id, enrollment_date, grade, student_id) 
+    values
+        (?, ?, ?, ?)
+2026-12-09T23:10:28.708+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        s1_0.id,
+        s1_0.name 
+    from
+        students s1_0 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.name 
+    from
+        students s1_0 
+    where
+        s1_0.id=?
+2026-12-09T23:10:28.709+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        e1_0.student_id,
+        e1_0.id,
+        e1_0.course_id,
+        e1_0.enrollment_date,
+        e1_0.grade 
+    from
+        enrollment e1_0 
+    where
+        e1_0.student_id=?
+Hibernate: 
+    select
+        e1_0.student_id,
+        e1_0.id,
+        e1_0.course_id,
+        e1_0.enrollment_date,
+        e1_0.grade 
+    from
+        enrollment e1_0 
+    where
+        e1_0.student_id=?
+2026-12-09T23:10:28.711+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        enrollment 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        enrollment 
+    where
+        id=?
+2026-12-09T23:10:28.712+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    delete 
+    from
+        students 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        students 
+    where
+        id=?
+2026-12-09T23:10:28.715+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        s1_0.id,
+        s1_0.name 
+    from
+        students s1_0 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.name 
+    from
+        students s1_0 
+    where
+        s1_0.id=?
+2026-12-09T23:10:28.718+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id,
+        c1_0.code,
+        c1_0.title 
+    from
+        courses c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.code,
+        c1_0.title 
+    from
+        courses c1_0 
+    where
+        c1_0.id=?
+2026-12-09T23:10:28.726+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        user_profiles
+        (bio, phone) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        user_profiles
+        (bio, phone) 
+    values
+        (?, ?)
+2026-12-09T23:10:28.729+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        app_users
+        (created_at, email, enabled, password_hash, profile_id, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        app_users
+        (created_at, email, enabled, password_hash, profile_id, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:28.734+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        departments
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        departments
+        (name) 
+    values
+        (?)
+2026-12-09T23:10:28.736+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:28.738+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:28.742+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        d1_0.id,
+        d1_0.name 
+    from
+        departments d1_0 
+    where
+        d1_0.id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.name 
+    from
+        departments d1_0 
+    where
+        d1_0.id=?
+2026-12-09T23:10:28.744+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        e1_0.department_id,
+        e1_0.id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.department_id=?
+Hibernate: 
+    select
+        e1_0.department_id,
+        e1_0.id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.department_id=?
+2026-12-09T23:10:28.753+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        owners
+        (email, full_name, phone) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:28.755+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        pet
+        (breed, microchip_number, name, owner_id, species, visit_count) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-09T23:10:28.761+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        veterinarians
+        (available_slots, full_name, license_number, specialization) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        veterinarians
+        (available_slots, full_name, license_number, specialization) 
+    values
+        (?, ?, ?, ?)
+2026-12-09T23:10:28.764+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:28.769+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    where
+        a1_0.id=?
+2026-12-09T23:10:28.778+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        departments
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        departments
+        (name) 
+    values
+        (?)
+2026-12-09T23:10:28.780+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        employees
+        (department_id, full_name, role_title) 
+    values
+        (?, ?, ?)
+2026-12-09T23:10:28.788+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        e1_0.id,
+        e1_0.department_id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.id=?
+Hibernate: 
+    select
+        e1_0.id,
+        e1_0.department_id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.id=?
+2026-12-09T23:10:28.792+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        e1_0.id,
+        e1_0.department_id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.id=?
+Hibernate: 
+    select
+        e1_0.id,
+        e1_0.department_id,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    where
+        e1_0.id=?
+2026-12-09T23:10:28.793+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        d1_0.id,
+        d1_0.name 
+    from
+        departments d1_0 
+    where
+        d1_0.id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.name 
+    from
+        departments d1_0 
+    where
+        d1_0.id=?
+2026-12-09T23:10:28.801+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        e1_0.id,
+        e1_0.department_id,
+        d1_0.id,
+        d1_0.name,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    join
+        departments d1_0 
+            on d1_0.id=e1_0.department_id 
+    where
+        e1_0.id=?
+Hibernate: 
+    select
+        e1_0.id,
+        e1_0.department_id,
+        d1_0.id,
+        d1_0.name,
+        e1_0.full_name,
+        e1_0.role_title 
+    from
+        employees e1_0 
+    join
+        departments d1_0 
+            on d1_0.id=e1_0.department_id 
+    where
+        e1_0.id=?
+2026-12-09T23:10:28.810+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        students
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        students
+        (name) 
+    values
+        (?)
+2026-12-09T23:10:28.813+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        courses
+        (code, title) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        courses
+        (code, title) 
+    values
+        (?, ?)
+2026-12-09T23:10:28.818+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        enrollment
+        (course_id, enrollment_date, grade, student_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        enrollment
+        (course_id, enrollment_date, grade, student_id) 
+    values
+        (?, ?, ?, ?)
+2026-12-09T23:10:28.824+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        enrollment
+        (course_id, enrollment_date, grade, student_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        enrollment
+        (course_id, enrollment_date, grade, student_id) 
+    values
+        (?, ?, ?, ?)
+2026-12-09T23:10:28.825+08:00  WARN 38420 --- [tasktracker] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T23:10:28.825+08:00  WARN 38420 --- [tasktracker] [           main] org.hibernate.orm.jdbc.error             : Duplicate entry '2-2' for key 'enrollment.uk_student_course'
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in com.example.tasktracker.RelationshipAndCapstoneTests
+[INFO] Running com.example.tasktracker.SecurityIntegrationTests
+2026-12-09T23:10:28.833+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.SecurityIntegrationTests]: SecurityIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:28.835+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.SecurityIntegrationTests
+2026-12-09T23:10:28.835+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.SecurityIntegrationTests]: SecurityIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:28.836+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.SecurityIntegrationTests
+2026-12-09T23:10:28.842+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:28.843+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:28.844+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T23:10:28.846+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+2026-12-09T23:10:28.926+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:28.926+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:28.928+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T23:10:29.022+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+2026-12-09T23:10:29.091+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+2026-12-09T23:10:29.163+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    order by
+        a1_0.id 
+    limit
+        ?, ?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.appointment_date,
+        a1_0.pet_id,
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count,
+        a1_0.reason,
+        a1_0.status,
+        a1_0.vet_id,
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        appointments a1_0 
+    join
+        pet p1_0 
+            on p1_0.id=a1_0.pet_id 
+    join
+        veterinarians v1_0 
+            on v1_0.id=a1_0.vet_id 
+    order by
+        a1_0.id 
+    limit
+        ?, ?
+2026-12-09T23:10:29.173+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        appointments a1_0
+2026-12-09T23:10:29.175+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0
+2026-12-09T23:10:29.180+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0
+2026-12-09T23:10:29.184+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        appointments a1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        appointments a1_0
+2026-12-09T23:10:29.190+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        u1_0.profile_id,
+        u1_0.role,
+        u1_0.username 
+    from
+        app_users u1_0 
+    where
+        u1_0.username=?
+2026-12-09T23:10:29.257+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+    limit
+        ?
+Hibernate: 
+    select
+        a1_0.id 
+    from
+        appointments a1_0 
+    where
+        a1_0.pet_id=? 
+        and a1_0.appointment_date=? 
+    limit
+        ?
+2026-12-09T23:10:29.259+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.breed,
+        p1_0.microchip_number,
+        p1_0.name,
+        p1_0.owner_id,
+        p1_0.species,
+        p1_0.visit_count 
+    from
+        pet p1_0 
+    where
+        p1_0.id=?
+2026-12-09T23:10:29.260+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.available_slots,
+        v1_0.full_name,
+        v1_0.license_number,
+        v1_0.specialization 
+    from
+        veterinarians v1_0 
+    where
+        v1_0.id=?
+2026-12-09T23:10:29.261+08:00 DEBUG 38420 --- [tasktracker] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        appointments
+        (appointment_date, pet_id, reason, status, vet_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-09T23:10:29.272+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:29.272+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:29.273+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.453 s -- in com.example.tasktracker.SecurityIntegrationTests
+[INFO] Running com.example.tasktracker.ServiceBusinessRuleUnitTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.763 s -- in com.example.tasktracker.ServiceBusinessRuleUnitTests
+[INFO] Running com.example.tasktracker.TasktrackerApplicationTests
+2026-12-09T23:10:30.064+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.TasktrackerApplicationTests]: TasktrackerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:30.069+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.TasktrackerApplicationTests
+2026-12-09T23:10:30.071+08:00  INFO 38420 --- [tasktracker] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.tasktracker.TasktrackerApplicationTests]: TasktrackerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T23:10:30.073+08:00  INFO 38420 --- [tasktracker] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.tasktracker.TasktrackerApplication for test class com.example.tasktracker.TasktrackerApplicationTests
+2026-12-09T23:10:30.085+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:30.085+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:30.091+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-12-09T23:10:30.615+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:30.615+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:30.620+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-09T23:10:30.672+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:30.673+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:30.676+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-09T23:10:30.723+08:00  INFO 38420 --- [tasktracker] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:10:30.724+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:10:30.727+08:00  INFO 38420 --- [tasktracker] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.695 s -- in com.example.tasktracker.TasktrackerApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ tasktracker ---
+[INFO] Building jar: C:\Users\Acer-Nitro\.gemini\antigravity\scratch\kian\WEBDEV2\target\tasktracker-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.1:repackage (repackage) @ tasktracker ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact C:\Users\Acer-Nitro\.gemini\antigravity\scratch\kian\WEBDEV2\target\tasktracker-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Acer-Nitro\.gemini\antigravity\scratch\kian\WEBDEV2\target\tasktracker-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  35.172 s
+[INFO] Finished at: 2026-12-09T23:10:32+08:00
+[INFO] ------------------------------------------------------------------------
