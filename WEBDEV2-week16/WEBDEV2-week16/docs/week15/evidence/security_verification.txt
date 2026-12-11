@@ -1,0 +1,40 @@
+=== 1. ANONYMOUS PROTECTED READ (GET /api/appointments -> 401) ===
+HTTP/1.1 401 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Set-Cookie: JSESSIONID=[REDACTED_SESSION_ID]; Path=/; HttpOnly; SameSite=Lax
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json;charset=ISO-8859-1
+Content-Length: 108
+Date: Wed, 09 Dec 2026 14:15:07 GMT
+
+{"status":401,"message":"Authentication required","timestamp":"2026-12-09T22:15:07.717975100","errors":null}
+
+=== 2. CHECK BCRYPT HASH IN MYSQL (SELECT id, username, role, LEFT(password_hash, 12)) ===
++----+----------------+--------------+--------------+---------+
+| id | username       | role         | hash_prefix  | enabled |
++----+----------------+--------------+--------------+---------+
+|  1 | clinic_manager | ROLE_MANAGER | $2a$10$cg9.o |        |
+|  2 | clinic_reader  | ROLE_READER  | $2a$10$RGHqL |        |
++----+----------------+--------------+--------------+---------+
+
+=== 3. INVALID PASSWORD DENIED (401) ===
+{"status":401,"message":"Invalid username or password","timestamp":"2026-12-09T22:15:08.1694254","errors":null}
+=== 4. VALID READER LOGIN (200) + READER READ (200) ===
+{"username":"clinic_reader","roles":["ROLE_READER","FACTOR_PASSWORD"]}
+{"content":[{"id":1,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-11-20","reason":"Annual Vaccination","status":"SCHEDULED"},{"id":2,"petId":2,"petName":"Mochi","vetId":2,"vetName":"Dr. Marco Silva","appointmentDate":"2026-11-21","reason":"Dental Checkup","status":"CONFIRMED"},{"id":3,"petId":3,"petName":"Bruno","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-11-22","reason":"Skin Allergy Follow-up","status":"COMPLETED"}],"empty":false,"first":true,"last":true,"number":0,"numberOfElements":3,"pageable":{"offset":0,"pageNumber":0,"pageSize":20,"paged":true,"sort":{"empty":false,"sorted":true,"unsorted":false},"unpaged":false},"size":20,"sort":{"empty":false,"sorted":true,"unsorted":false},"totalElements":3,"totalPages":1}
+=== 5. READER MUTATION WITH VALID CSRF DENIED (403) ===
+{"status":403,"message":"Access denied: insufficient permissions or invalid CSRF token","timestamp":"2026-12-09T22:15:08.484718900","errors":null}
+=== 6. MANAGER MISSING CSRF DENIED (403) ===
+{"status":403,"message":"Access denied: insufficient permissions or invalid CSRF token","timestamp":"2026-12-09T22:15:08.705267200","errors":null}
+=== 7. MANAGER VALID CSRF MUTATION SUCCEEDS (201) ===
+{"id":4,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-12-29","reason":"Manager Authorized","status":"SCHEDULED"}
+=== 8. LOGOUT INVALIDATES SESSION -> SUBSEQUENT READ RETURNS 401 ===
+{"message":"Logged out"}
+{"status":401,"message":"Authentication required","timestamp":"2026-12-09T22:15:08.964308800","errors":null}
