@@ -1,0 +1,83 @@
+=== CASE 1: BEFORE WORKFLOW (MYSQL) ===
++----+-----------------+-----------------+
+| id | full_name       | available_slots |
++----+-----------------+-----------------+
+|  1 | Dr. Elena Ramos |               5 |
++----+-----------------+-----------------+
++----+-------+-------------+
+| id | name  | visit_count |
++----+-------+-------------+
+|  1 | Buddy |           0 |
++----+-------+-------------+
+
+=== CASE 2: ATOMIC BOOKING SUCCESS (POST /api/appointments/book -> 201) ===
+HTTP/1.1 201 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Location: http://127.0.0.1:8080/api/appointments/4
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 14:06:06 GMT
+
+{"id":4,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-12-30","reason":"Atomic Wellness Check","status":"SCHEDULED"}
+
+=== AFTER ATOMIC COMMIT (MYSQL: vet slots 5->4, pet visits 0->1) ===
++----+-----------------+-----------------+
+| id | full_name       | available_slots |
++----+-----------------+-----------------+
+|  1 | Dr. Elena Ramos |               4 |
++----+-----------------+-----------------+
++----+-------+-------------+
+| id | name  | visit_count |
++----+-------+-------------+
+|  1 | Buddy |           1 |
++----+-------+-------------+
++----+--------+--------+------------------+-----------------------+-----------+
+| id | pet_id | vet_id | appointment_date | reason                | status    |
++----+--------+--------+------------------+-----------------------+-----------+
+|  4 |      1 |      1 | 2026-12-30       | Atomic Wellness Check | SCHEDULED |
++----+--------+--------+------------------+-----------------------+-----------+
+
+=== CASE 3: ATOMIC BOOKING POST-WRITE CONFLICT ROLLBACK (409) ===
+HTTP/1.1 409 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 14:06:06 GMT
+
+{"status":409,"message":"could not execute statement [Duplicate entry '1-2026-12-30' for key 'appointments.uk_pet_appointment_date'] [insert into appointments (appointment_date,pet_id,reason,status,vet_id) values (?,?,?,?,?)]; SQL [insert into appointments (appointment_date,pet_id,reason,status,vet_id) values (?,?,?,?,?)]; constraint [appointments.uk_pet_appointment_date]","timestamp":"2026-12-09T22:06:06.7437935","errors":null}
+
+=== AFTER ROLLBACK (MYSQL: vet slots STILL 4, pet visits STILL 1) ===
++----+-----------------+-----------------+
+| id | full_name       | available_slots |
++----+-----------------+-----------------+
+|  1 | Dr. Elena Ramos |               4 |
++----+-----------------+-----------------+
++----+-------+-------------+
+| id | name  | visit_count |
++----+-------+-------------+
+|  1 | Buddy |           1 |
++----+-------+-------------+
+
+=== CASE 4: OWNER CREATE 201, PUT 200, DELETE 204, AND REFERENCED OWNER DELETE 409 ===
+CREATE: {"id":4,"fullName":"Elena Cruz","email":"elena.cruz@example.com","phone":"09178889900"}
+PUT: {"id":4,"fullName":"Elena Cruz-Reyes","email":"elena.cruz@example.com","phone":"09178889911"}
+DELETE REFERENCED OWNER 1:
+HTTP/1.1 409 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 14:06:07 GMT
+
+{"status":409,"message":"Cannot delete owner ID 1 because they still have registered pets","timestamp":"2026-12-09T22:06:07.194337","errors":null}
+
+=== CASE 5: APPOINTMENT PUT 200, PATCH 200, DELETE 204, VALIDATION 400, NOT FOUND 404 ===
+{"id":4,"petId":1,"petName":"Buddy","vetId":2,"vetName":"Dr. Marco Silva","appointmentDate":"2026-12-30","reason":"Updated Exam","status":"CONFIRMED"}
+{"id":4,"petId":1,"petName":"Buddy","vetId":2,"vetName":"Dr. Marco Silva","appointmentDate":"2026-12-30","reason":"Updated Exam","status":"COMPLETED"}
+{"status":400,"message":"Validation failed","timestamp":"2026-12-09T22:06:07.4179891","errors":[{"field":"petId","message":"petId must be at least 1"},{"field":"reason","message":"reason is required"},{"field":"reason","message":"reason must be between 3 and 255 characters"}]}
+{"status":404,"message":"Appointment with ID 99999 not found","timestamp":"2026-12-09T22:06:07.460428","errors":null}

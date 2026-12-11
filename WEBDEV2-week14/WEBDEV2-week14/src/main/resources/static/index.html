@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vet Clinic Portal — Week 14 Full CRUD &amp; Atomic Workflow</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container">
+            <h1>Vet Clinic Management Portal</h1>
+            <p class="subtitle">Full Browser CRUD &amp; Atomic Booking Workflow (Vanilla JS &rarr; Spring Boot REST API &rarr; MySQL)</p>
+        </div>
+    </header>
+
+    <main class="container layout">
+        <!-- Principal Resource 1: Appointment Form (Create / PUT Edit / Atomic Book) -->
+        <section class="card" aria-labelledby="appt-form-heading">
+            <div class="card-header">
+                <h2 id="appt-form-heading">Schedule or Edit Appointment</h2>
+                <button id="appt-cancel-btn" type="button" class="secondary hidden">Cancel Edit</button>
+            </div>
+            <p id="appt-form-status" class="status-banner" role="status" aria-live="polite"></p>
+            <ul id="appt-field-errors" class="field-errors hidden"></ul>
+
+            <form id="appointment-form" class="form-grid" novalidate>
+                <div>
+                    <label for="appt-pet">Pet</label>
+                    <select id="appt-pet" required></select>
+                </div>
+                <div>
+                    <label for="appt-vet">Veterinarian</label>
+                    <select id="appt-vet" required></select>
+                </div>
+                <div>
+                    <label for="appt-date">Appointment Date</label>
+                    <input id="appt-date" type="date" required>
+                </div>
+                <div>
+                    <label for="appt-status">Status</label>
+                    <select id="appt-status">
+                        <option value="SCHEDULED">SCHEDULED</option>
+                        <option value="CONFIRMED">CONFIRMED</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                        <option value="CANCELLED">CANCELLED</option>
+                    </select>
+                </div>
+                <div class="span-2">
+                    <label for="appt-reason">Reason</label>
+                    <input id="appt-reason" type="text" minlength="3" maxlength="255" placeholder="e.g. Annual Vaccination" required>
+                </div>
+                <div class="span-2 actions-row">
+                    <button id="appt-submit-btn" type="submit">Book Atomic Visit (POST /api/appointments/book)</button>
+                    <button id="appt-standard-btn" type="button" class="secondary">Standard Save (POST /api/appointments)</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Appointments List -->
+        <section class="card" aria-labelledby="appointments-heading">
+            <div class="card-header">
+                <h2 id="appointments-heading">Appointments</h2>
+                <div class="controls">
+                    <label for="status-filter">Status:</label>
+                    <select id="status-filter">
+                        <option value="">All Statuses</option>
+                        <option value="SCHEDULED">SCHEDULED</option>
+                        <option value="CONFIRMED">CONFIRMED</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                        <option value="CANCELLED">CANCELLED</option>
+                    </select>
+                    <button id="refresh-btn" type="button" class="secondary">Refresh All</button>
+                </div>
+            </div>
+
+            <p id="appointments-status" class="status-banner" role="status" aria-live="polite"></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Pet</th>
+                            <th>Veterinarian</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-body"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination-bar">
+                <button id="prev-page-btn" type="button" class="secondary">Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-page-btn" type="button" class="secondary">Next</button>
+            </div>
+        </section>
+
+        <!-- Appointment Detail -->
+        <section class="card" aria-labelledby="detail-heading">
+            <div class="card-header">
+                <h2 id="detail-heading">Appointment Detail</h2>
+                <form id="lookup-form" class="controls">
+                    <label for="lookup-id">Lookup ID:</label>
+                    <input id="lookup-id" type="number" min="1" placeholder="e.g. 1 or 99999" required>
+                    <button type="submit">Load Detail</button>
+                </form>
+            </div>
+            <p id="detail-status" class="status-banner" role="status" aria-live="polite"></p>
+            <dl id="detail-panel" class="detail-grid hidden">
+                <dt>Appointment ID</dt><dd id="detail-id"></dd>
+                <dt>Date</dt><dd id="detail-date"></dd>
+                <dt>Pet</dt><dd id="detail-pet"></dd>
+                <dt>Veterinarian</dt><dd id="detail-vet"></dd>
+                <dt>Reason</dt><dd id="detail-reason"></dd>
+                <dt>Status</dt><dd id="detail-state"></dd>
+            </dl>
+        </section>
+
+        <!-- Principal Resource 2: Owners CRUD -->
+        <section class="card" aria-labelledby="owners-heading">
+            <div class="card-header">
+                <h2 id="owners-heading">Registered Owners</h2>
+                <button id="owner-cancel-btn" type="button" class="secondary hidden">Cancel Edit</button>
+            </div>
+            <p id="owners-status" class="status-banner" role="status" aria-live="polite"></p>
+            <ul id="owner-field-errors" class="field-errors hidden"></ul>
+
+            <form id="owner-form" class="form-grid" novalidate>
+                <div>
+                    <label for="owner-name">Full Name</label>
+                    <input id="owner-name" type="text" minlength="2" maxlength="120" required>
+                </div>
+                <div>
+                    <label for="owner-email">Email</label>
+                    <input id="owner-email" type="email" maxlength="120" required>
+                </div>
+                <div>
+                    <label for="owner-phone">Phone</label>
+                    <input id="owner-phone" type="text" maxlength="25">
+                </div>
+                <div class="actions-row align-end">
+                    <button id="owner-submit-btn" type="submit">Create Owner</button>
+                </div>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="owners-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Veterinarians (Shows atomic slot reservation updates) -->
+        <section class="card" aria-labelledby="vets-heading">
+            <div class="card-header">
+                <h2 id="vets-heading">Clinic Veterinarians &amp; Available Slots</h2>
+            </div>
+            <p id="vets-status" class="status-banner" role="status"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>License</th>
+                            <th>Full Name</th>
+                            <th>Specialization</th>
+                            <th>Available Slots</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vets-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
