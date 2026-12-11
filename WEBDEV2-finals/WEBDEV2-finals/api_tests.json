@@ -1,0 +1,303 @@
+{
+  "info": {
+    "_postman_id": "b57094f9-85ee-4a07-bad7-6883236e6001",
+    "name": "Week11 - kianqtyyy API",
+    "description": "Capstone Milestone 3 verification collection covering CRUD, validation (400), not found (404), conflict (409), CORS preflight, pagination, filtering, and size cap.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "appointmentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. CORS Preflight - OPTIONS /api/appointments",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('CORS header allows localhost:3000', () => pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('http://localhost:3000'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "OPTIONS",
+        "header": [
+          { "key": "Origin", "value": "http://localhost:3000" },
+          { "key": "Access-Control-Request-Method", "value": "POST" }
+        ],
+        "url": "{{baseUrl}}/api/appointments"
+      }
+    },
+    {
+      "name": "2. POST /api/owners (Happy Path 201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"kianqtyyy\",\n  \"email\": \"kiandaveigh.estigoy@lorma.edu\",\n  \"phone\": \"09171234567\"\n}"
+        },
+        "url": "{{baseUrl}}/api/owners"
+      }
+    },
+    {
+      "name": "3. POST /api/owners (Invalid Email 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "const json = pm.response.json();",
+              "pm.test('Has errors array', () => pm.expect(json.errors).to.be.an('array').and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"kianqtyyy\",\n  \"email\": \"not-an-email\",\n  \"phone\": \"09171234567\"\n}"
+        },
+        "url": "{{baseUrl}}/api/owners"
+      }
+    },
+    {
+      "name": "4. POST /api/appointments (Validation Error 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "const json = pm.response.json();",
+              "pm.test('ErrorResponse shape', () => {",
+              "  pm.expect(json.status).to.eql(400);",
+              "  pm.expect(json.errors).to.be.an('array').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"petId\": 0,\n  \"vetId\": 1,\n  \"appointmentDate\": \"2026-12-15\",\n  \"reason\": \"\"\n}"
+        },
+        "url": "{{baseUrl}}/api/appointments"
+      }
+    },
+    {
+      "name": "5. POST /api/appointments (Happy Path 201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "pm.test('Location header present', () => pm.response.to.have.header('Location'));",
+              "pm.collectionVariables.set('appointmentId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"petId\": 1,\n  \"vetId\": 1,\n  \"appointmentDate\": \"2026-12-20\",\n  \"reason\": \"Annual Vaccination\",\n  \"status\": \"SCHEDULED\"\n}"
+        },
+        "url": "{{baseUrl}}/api/appointments"
+      }
+    },
+    {
+      "name": "6. GET /api/appointments (Paginated)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Has Page metadata', () => {",
+              "  pm.expect(json).to.have.property('content');",
+              "  pm.expect(json).to.have.property('totalElements');",
+              "  pm.expect(json).to.have.property('totalPages');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/appointments?page=0&size=5&sort=id&direction=asc"
+      }
+    },
+    {
+      "name": "7. GET /api/appointments (Filtered by status=SCHEDULED)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/appointments?status=SCHEDULED"
+      }
+    },
+    {
+      "name": "8. GET /api/appointments?size=999 (Size Capped at 100)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Size capped at 100', () => pm.expect(pm.response.json().size).to.be.at.most(100));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/appointments?size=999"
+      }
+    },
+    {
+      "name": "9. GET /api/appointments/{{appointmentId}} (Happy Path 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/appointments/{{appointmentId}}"
+      }
+    },
+    {
+      "name": "10. GET /api/appointments/99999 (Not Found 404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+              "pm.test('ErrorResponse status 404', () => pm.expect(pm.response.json().status).to.eql(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/appointments/99999"
+      }
+    },
+    {
+      "name": "11. PUT /api/appointments/{{appointmentId}} (Happy Path 200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"petId\": 1,\n  \"vetId\": 2,\n  \"appointmentDate\": \"2026-12-21\",\n  \"reason\": \"Dental cleaning\",\n  \"status\": \"CONFIRMED\"\n}"
+        },
+        "url": "{{baseUrl}}/api/appointments/{{appointmentId}}"
+      }
+    },
+    {
+      "name": "12. PATCH /api/appointments/{{appointmentId}} (Happy Path 200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+        },
+        "url": "{{baseUrl}}/api/appointments/{{appointmentId}}"
+      }
+    },
+    {
+      "name": "13. DELETE /api/appointments/{{appointmentId}} (Happy Path 204)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/appointments/{{appointmentId}}"
+      }
+    },
+    {
+      "name": "14. POST /api/appointments/book (Atomic Workflow 201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"petId\": 1,\n  \"vetId\": 1,\n  \"appointmentDate\": \"2026-12-30\",\n  \"reason\": \"Atomic Wellness Check\"\n}"
+        },
+        "url": "{{baseUrl}}/api/appointments/book"
+      }
+    },
+    {
+      "name": "15. DELETE /api/owners/1 (Referenced Owner Conflict 409)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/owners/1"
+      }
+    }
+  ]
+}
