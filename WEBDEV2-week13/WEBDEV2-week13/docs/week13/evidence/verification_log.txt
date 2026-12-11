@@ -1,0 +1,203 @@
+=== GET /index.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vet Clinic Portal — Week 13 Read Interface</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container">
+            <h1>Vet Clinic Management Portal</h1>
+            <p class="subtitle">MySQL-backed Appointments, Owners &amp; Veterinarians (Vanilla JS &rarr; Spring Boot REST API)</p>
+        </div>
+    </header>
+
+    <main class="container layout">
+        <section class="card" aria-labelledby="appointments-heading">
+            <div class="card-header">
+                <h2 id="appointments-heading">Appointments</h2>
+                <div class="controls">
+                    <label for="status-filter">Status:</label>
+                    <select id="status-filter">
+                        <option value="">All Statuses</option>
+                        <option value="SCHEDULED">SCHEDULED</option>
+                        <option value="CONFIRMED">CONFIRMED</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                        <option value="CANCELLED">CANCELLED (Empty test)</option>
+                    </select>
+                    <button id="refresh-btn" type="button">Refresh</button>
+                </div>
+            </div>
+
+            <p id="appointments-status" class="status-banner" role="status" aria-live="polite"></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Pet</th>
+                            <th>Veterinarian</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-body"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination-bar">
+                <button id="prev-page-btn" type="button">Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-page-btn" type="button">Next</button>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="detail-heading">
+            <div class="card-header">
+                <h2 id="detail-heading">Appointment Detail</h2>
+                <form id="lookup-form" class="controls">
+                    <label for="lookup-id">Lookup ID:</label>
+                    <input id="lookup-id" type="number" min="1" placeholder="e.g. 1 or 99999" required>
+                    <button type="submit">Load Detail</button>
+                </form>
+            </div>
+
+            <p id="detail-status" class="status-banner" role="status" aria-live="polite"></p>
+
+            <dl id="detail-panel" class="detail-grid hidden">
+                <dt>Appointment ID</dt><dd id="detail-id"></dd>
+                <dt>Date</dt><dd id="detail-date"></dd>
+                <dt>Pet</dt><dd id="detail-pet"></dd>
+                <dt>Veterinarian</dt><dd id="detail-vet"></dd>
+                <dt>Reason</dt><dd id="detail-reason"></dd>
+                <dt>Status</dt><dd id="detail-state"></dd>
+            </dl>
+        </section>
+
+        <section class="card" aria-labelledby="owners-heading">
+            <div class="card-header">
+                <h2 id="owners-heading">Registered Owners</h2>
+            </div>
+            <p id="owners-status" class="status-banner" role="status"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody id="owners-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="vets-heading">
+            <div class="card-header">
+                <h2 id="vets-heading">Clinic Veterinarians</h2>
+            </div>
+            <p id="vets-status" class="status-banner" role="status"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>License</th>
+                            <th>Full Name</th>
+                            <th>Specialization</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vets-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
+=== CORS OPTIONS (http://localhost:5500) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Origin: http://localhost:5500
+Access-Control-Allow-Methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+Access-Control-Allow-Credentials: true
+Access-Control-Max-Age: 1800
+Allow: GET, HEAD, POST, PUT, DELETE, OPTIONS, PATCH
+Content-Length: 0
+Date: Wed, 09 Dec 2026 14:00:40 GMT
+
+
+=== GET /api/appointments?page=0&size=5&sort=id&direction=asc ===
+{"content":[{"id":1,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-11-20","reason":"Annual Vaccination","status":"SCHEDULED"},{"id":2,"petId":2,"petName":"Mochi","vetId":2,"vetName":"Dr. Marco Silva","appointmentDate":"2026-11-21","reason":"Dental Checkup","status":"CONFIRMED"},{"id":3,"petId":3,"petName":"Bruno","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-11-22","reason":"Skin Allergy Follow-up","status":"COMPLETED"}],"empty":false,"first":true,"last":true,"number":0,"numberOfElements":3,"pageable":{"offset":0,"pageNumber":0,"pageSize":5,"paged":true,"sort":{"empty":false,"sorted":true,"unsorted":false},"unpaged":false},"size":5,"sort":{"empty":false,"sorted":true,"unsorted":false},"totalElements":3,"totalPages":1}
+
+=== GET /api/appointments/1 (Detail) ===
+{"id":1,"petId":1,"petName":"Buddy","vetId":1,"vetName":"Dr. Elena Ramos","appointmentDate":"2026-11-20","reason":"Annual Vaccination","status":"SCHEDULED"}
+
+=== GET /api/appointments?status=CANCELLED (Empty Filter State) ===
+{"content":[],"empty":true,"first":true,"last":true,"number":0,"numberOfElements":0,"pageable":{"offset":0,"pageNumber":0,"pageSize":20,"paged":true,"sort":{"empty":false,"sorted":true,"unsorted":false},"unpaged":false},"size":20,"sort":{"empty":false,"sorted":true,"unsorted":false},"totalElements":0,"totalPages":0}
+
+=== GET /api/appointments/99999 (404 Not Found State) ===
+{"status":404,"message":"Appointment with ID 99999 not found","timestamp":"2026-12-09T22:00:40.6780754","errors":null}
+
+=== GET /api/owners ===
+[{"id":1,"fullName":"Maria Santos","email":"maria.santos@example.com","phone":"09171112233"},{"id":2,"fullName":"Carlo Mendoza","email":"carlo.mendoza@example.com","phone":"09184445566"},{"id":3,"fullName":"Liza Gomez","email":"liza.gomez@example.com","phone":"09197778899"}]
+
+=== GET /api/vets ===
+[{"id":1,"licenseNumber":"VET-101","fullName":"Dr. Elena Ramos","specialization":"Small Animals"},{"id":2,"licenseNumber":"VET-102","fullName":"Dr. Marco Silva","specialization":"Surgery & Diagnostics"},{"id":3,"licenseNumber":"VET-103","fullName":"Dr. Nina Velasco","specialization":"Preventive Care"}]
+
+=== MYSQL CROSS-CHECK (vetclinic_finals) ===
++----------------------------+
+| Tables_in_vetclinic_finals |
++----------------------------+
+| app_users                  |
+| appointments               |
+| courses                    |
+| departments                |
+| employees                  |
+| enrollment                 |
+| owners                     |
+| pet                        |
+| students                   |
+| user_profiles              |
+| veterinarians              |
++----------------------------+
++----+---------------+---------------------------+
+| id | full_name     | email                     |
++----+---------------+---------------------------+
+|  1 | Maria Santos  | maria.santos@example.com  |
+|  2 | Carlo Mendoza | carlo.mendoza@example.com |
+|  3 | Liza Gomez    | liza.gomez@example.com    |
++----+---------------+---------------------------+
++----+-------+---------+----------+
+| id | name  | species | owner_id |
++----+-------+---------+----------+
+|  1 | Buddy | Dog     |        1 |
+|  2 | Mochi | Cat     |        2 |
+|  3 | Bruno | Dog     |        3 |
++----+-------+---------+----------+
++----+----------------+------------------+
+| id | license_number | full_name        |
++----+----------------+------------------+
+|  1 | VET-101        | Dr. Elena Ramos  |
+|  2 | VET-102        | Dr. Marco Silva  |
+|  3 | VET-103        | Dr. Nina Velasco |
++----+----------------+------------------+
++----+--------+--------+------------------+------------------------+-----------+
+| id | pet_id | vet_id | appointment_date | reason                 | status    |
++----+--------+--------+------------------+------------------------+-----------+
+|  1 |      1 |      1 | 2026-11-20       | Annual Vaccination     | SCHEDULED |
+|  2 |      2 |      2 | 2026-11-21       | Dental Checkup         | CONFIRMED |
+|  3 |      3 |      1 | 2026-11-22       | Skin Allergy Follow-up | COMPLETED |
++----+--------+--------+------------------+------------------------+-----------+
+
